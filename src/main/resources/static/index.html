@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCR Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⬡</span>
+      <div>
+        <h1>OCR Console</h1>
+        <p class="subtitle">Vietnamese document recognition · CPU pipeline</p>
+      </div>
+    </div>
+    <span id="health" class="health" title="Backend health">checking…</span>
+  </header>
+
+  <main class="layout">
+    <!-- Upload panel -->
+    <section class="panel" id="uploadPanel">
+      <h2>1 · Upload document</h2>
+
+      <label class="field">
+        <span>Document type hint</span>
+        <select id="documentType">
+          <option value="">Auto-detect</option>
+          <option value="CCCD_FRONT">CCCD — Front</option>
+          <option value="CCCD_BACK">CCCD — Back</option>
+          <option value="CITIZEN_ID">Citizen ID</option>
+          <option value="PASSPORT">Passport</option>
+          <option value="LAND_CERTIFICATE">Land Certificate</option>
+        </select>
+      </label>
+
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff,.pdf" hidden />
+        <div class="dz-empty">
+          <span class="dz-icon">⇪</span>
+          <p><strong>Drop a file here</strong> or click to browse</p>
+          <p class="hint">JPG · PNG · BMP · TIFF · PDF · up to 20 MB</p>
+        </div>
+        <div class="dz-preview" hidden>
+          <img id="previewImg" alt="document preview" hidden />
+          <div id="previewFallback" class="preview-fallback" hidden>
+            <span class="pf-icon">🗎</span>
+            <span class="pf-ext"></span>
+          </div>
+          <div class="dz-fileinfo">
+            <span id="fileName" class="fname"></span>
+            <span id="fileSize" class="fsize"></span>
+            <button type="button" id="clearFile" class="link-btn">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="submitBtn" class="primary" disabled>Run OCR</button>
+      <p id="uploadError" class="error" hidden></p>
+    </section>
+
+    <!-- Result panel -->
+    <section class="panel result-panel">
+      <div class="result-head">
+        <h2>2 · Result</h2>
+        <span id="statusBadge" class="badge hidden"></span>
+      </div>
+
+      <!-- idle -->
+      <div id="idleState" class="placeholder">
+        <span class="ph-icon">🗎</span>
+        <p>Upload a document to see extracted fields, QR data, and quality metrics.</p>
+      </div>
+
+      <!-- processing -->
+      <div id="processingState" class="processing hidden">
+        <div class="job-meta">
+          <span>Job <code id="jobIdLabel"></code></span>
+          <span id="stepLabel" class="step"></span>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+        <span id="progressPct" class="pct">0%</span>
+      </div>
+
+      <!-- failed -->
+      <div id="failedState" class="failed hidden">
+        <span class="ph-icon">⚠️</span>
+        <p id="failMsg">Job failed.</p>
+        <button id="retryBtn" class="ghost">Try again</button>
+      </div>
+
+      <!-- done -->
+      <div id="resultContent" class="result-content hidden"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

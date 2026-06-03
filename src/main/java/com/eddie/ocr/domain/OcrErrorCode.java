@@ -1,0 +1,14 @@
+package com.eddie.ocr.domain;
+
+public enum OcrErrorCode {
+    FILE_TOO_LARGE,
+    UNSUPPORTED_FILE_TYPE,
+    EMPTY_FILE,
+    OCR_MODEL_NOT_FOUND,
+    OCR_PROCESSING_FAILED,
+    QR_READ_FAILED,
+    JOB_NOT_FOUND,
+    JOB_NOT_COMPLETED,
+    IMAGE_CONVERSION_FAILED,
+    STORAGE_FAILED
+}

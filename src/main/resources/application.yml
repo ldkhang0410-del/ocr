@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: cpu-ocr-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ocr
+    username: ocr
+    password: ocr
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+ocr:
+  storage-dir: ./data/ocr/uploads
+  max-file-size-mb: 20
+  allowed-extensions: jpg,jpeg,png,bmp,tif,tiff,pdf
+  worker:
+    enabled: true
+    core-pool-size: 4
+    max-pool-size: 8
+    queue-capacity: 100
+    scan-interval-ms: 3000
+    job-timeout-seconds: 90
+    batch-size: 8
+  paddle:
+    enabled: false
+    detection-model-path: ./models/paddle/det.onnx
+    recognition-model-path: ./models/paddle/rec.onnx
+    classifier-model-path: ./models/paddle/cls.onnx
+    dictionary-path: ./models/paddle/ppocr_keys_vietnamese.txt
+    detection-threshold: 0.3
+    box-threshold: 0.6
+    unclip-ratio: 1.6
+    recognition-image-height: 48
+    recognition-image-width: 320
+    confidence-threshold: 0.80
+  tesseract:
+    enabled: true
+    tessdata-path: ./models/tesseract/tessdata
+    languages: vie+eng
+    # Directory containing the native libtesseract (e.g. Homebrew: /opt/homebrew/lib).
+    # Leave blank to rely on the system default JNA search path.
+    library-path: /opt/homebrew/lib
+  pdf:
+    dpi: 300
+    first-page-only: true
+  preprocessing:
+    enable-deskew: true
+    enable-denoise: true
+    enable-threshold: true
